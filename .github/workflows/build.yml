@@ -26,6 +26,13 @@ jobs:
     - name: Test
       run: |
         make test PYTHON=python
+    - name: Upload test report
+      if: failure()
+      uses: actions/upload-artifact@v7
+      with:
+        path: tests/shaping.html
+        archive: false
+        if-no-files-found: ignore
     - name: Dist
       run: make dist PYTHON=python
     - name: Upload artifacts
